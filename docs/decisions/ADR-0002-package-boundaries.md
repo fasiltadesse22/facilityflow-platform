@@ -1,0 +1,5 @@
+# ADR-0002 — Packages before architectural modules
+
+Part 1.1.2. Inherited com.facilityflow.FacilityFlow and its test already follow the conventional Maven source and binary-name layout. Keep both unchanged: no resource-facing stub is justified before the actual domain-value work. Keep package declarations aligned with source directories, use specific imports unless fully qualified names clarify a collision, and launch using the classpath root rather than the leaf package directory.
+
+A single Maven artifact and unnamed module are sufficient. Packages provide namespace and access boundaries, not security isolation. Compare named modules and classpath mode in E02 without adding module-info.java to core. A named module would require explicit readability/export decisions; no current need for that complexity. Reconsider application modularity in Phase 4 after responsibility boundaries emerge. Preserve the startup-message contract and E01 regression. Classification B+C+D; documentation and CI evolve, no permanent application behavior change.
