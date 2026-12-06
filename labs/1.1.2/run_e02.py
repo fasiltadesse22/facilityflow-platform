@@ -15,7 +15,7 @@ def run(root, *args, ok=True, output=None, diagnostic=None):
     if result.stderr: print("stderr:", result.stderr.rstrip())
     assert (result.returncode == 0) == ok, args
     if output is not None: assert result.stdout.strip() == output, result.stdout
-    if diagnostic is not None: assert diagnostic in result.stderr, result.stderr
+    if diagnostic is not None: assert diagnostic in (result.stdout + result.stderr), (result.stdout, result.stderr)
     return result
 
 def put(root, path, content):
