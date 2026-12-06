@@ -1,0 +1,3 @@
+# ADR-0001 — Plain Java entry point and minimal build
+
+Part 1.1.1. Choose conventional public static void main(String[] args), package com.facilityflow, Maven compiler release 25, JUnit Jupiter test scope. Use a tiny observable startup-message contract with direct test. Compare manual compilation (isolates compiler/launcher mechanism) and Maven (repeatable dependency/build/test orchestration). Java 25 also permits expanded entry point forms; keep conventional form for explicitness and familiar tooling. No Spring, domain scaffolding or booking rule; no external dependencies at runtime. Reconsider Maven wrapper/pinning in 1.1.3; full class loading in 2.1. Verification must be linked from actual CI, not inferred from configuration.
