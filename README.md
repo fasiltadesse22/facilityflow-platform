@@ -1,22 +1,25 @@
 # FacilityFlow
 
-Independent Java/Spring engineering project, currently a minimal plain Java baseline through Part 1.1.2. No booking, persistence, HTTP or Spring yet.
+Minimal plain Java application through Part 1.1.3. No booking, Spring, HTTP or persistence yet.
 
 ## Reproduce
-Use Java 25 (CI selects Temurin 25; exact patch/build reported by the actual run), Maven 3.9.x and Python 3 for the isolated E01 harness. Maven compiler and Surefire plugins and JUnit dependency are pinned in pom.xml. Maven executable and JDK patch are not exact-pinned yet; use the recorded CI versions for a closest reproduction. Wrapper intentionally deferred until build-depth part 1.1.3, using verified Maven equivalent.
+
+Use JDK 25 and Python 3. Apache Maven Wrapper 3.3.4 (only-script) selects Maven 3.9.15, downloaded from Maven Central on first use. JDK patch, OS, dependency cache and remaining lifecycle defaults are not pinned; CI records actual versions. Wrapper distribution URL is pinned, but no independently verified SHA-256 was available, so distribution checksum pinning is a documented limitation. POSIX wrapper/lab verified in CI; Windows wrapper supplied upstream but not exercised here.
 
 ```sh
 java -version
 javac -version
-mvn -version
-mvn -B -ntp clean verify
+./mvnw -version
+./mvnw -B -ntp clean verify
+python3 labs/1.1.3/check_required_reports.py
 java -cp target/classes com.facilityflow.FacilityFlow
 python3 labs/1.1.1/run_e01.py
 python3 labs/1.1.2/run_e02.py
+python3 labs/1.1.3/run_e03.py
 ```
 
-E01 uses an automatically removed temporary directory, never changes application source. Predict outputs before running; inspect exit codes and stdout/stderr. Scope and verification evidence are in the academy's lesson/provenance; this README is not a claim that CI has passed.
+Use `./mvnw -Dtest=FacilityFlowTest test` for focused feedback, not as a replacement for full regression. Windows: `mvnw.cmd clean verify`. E01–E03 use temporary directories; E03 requires a POSIX shell and intentionally runs failing builds only in a copy. Inspect exit status and fresh target/surefire-reports XML. Never infer current success from old reports.
 
-Academy: https://github.com/fasiltadesse22/java-spring-engineering-academy. Next part: build feedback and debugging boundaries.
+Local debugger exercise (not an automated gate): `jdb -classpath target/classes -sourcepath src/main/java com.facilityflow.FacilityFlow`; stop in com.facilityflow.FacilityFlow.startupMessage, run, where, step, cont.
 
-E02 exercises namespaces and JPMS in disposable directories; FacilityFlow remains a single Maven project on the classpath. See [ADR-0002](docs/decisions/ADR-0002-package-boundaries.md).
+Academy: https://github.com/fasiltadesse22/java-spring-engineering-academy. See ADR-0003. Next: primitive values, conversions, overflow and expression evaluation.
