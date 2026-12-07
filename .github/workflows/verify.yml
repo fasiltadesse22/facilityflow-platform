@@ -38,3 +38,5 @@ jobs:
         run: python3 labs/1.1.3/check_required_reports.py
       - name: E03 isolated build feedback experiment
         run: python3 labs/1.1.3/run_e03.py
+      - name: E04 primitive arithmetic and expression controls
+        run: python3 labs/1.1.4/run_e04.py

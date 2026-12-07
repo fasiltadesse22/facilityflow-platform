@@ -1,6 +1,6 @@
 # FacilityFlow
 
-Minimal plain Java application through Part 1.1.3. No booking, Spring, HTTP or persistence yet.
+Minimal plain Java application through Part 1.1.4. No booking, Spring, HTTP or persistence yet.
 
 ## Reproduce
 
@@ -16,10 +16,13 @@ java -cp target/classes com.facilityflow.FacilityFlow
 python3 labs/1.1.1/run_e01.py
 python3 labs/1.1.2/run_e02.py
 python3 labs/1.1.3/run_e03.py
+python3 labs/1.1.4/run_e04.py
 ```
 
-Use `./mvnw -Dtest=FacilityFlowTest test` for focused feedback, not as a replacement for full regression. Windows: `mvnw.cmd clean verify`. E01–E03 use temporary directories; E03 requires a POSIX shell and intentionally runs failing builds only in a copy. Inspect exit status and fresh target/surefire-reports XML. Never infer current success from old reports.
+Use `./mvnw -Dtest=FacilityFlowTest test` for focused feedback, not as a replacement for full regression. Windows: `mvnw.cmd clean verify`. E01–E04 use temporary directories; E03 requires a POSIX shell and intentionally runs failing builds only in a copy. Inspect exit status and fresh target/surefire-reports XML. Never infer current success from old reports.
 
 Local debugger exercise (not an automated gate): `jdb -classpath target/classes -sourcepath src/main/java com.facilityflow.FacilityFlow`; stop in com.facilityflow.FacilityFlow.startupMessage, run, where, step, cont.
 
-Academy: https://github.com/fasiltadesse22/java-spring-engineering-academy. See ADR-0003. Next: primitive values, conversions, overflow and expression evaluation.
+Academy: https://github.com/fasiltadesse22/java-spring-engineering-academy. See ADR-0003. Next: floating-point, decimal arithmetic and precision contracts.
+
+E04 checks numeric bounds and isolated compile failures. See [numeric boundary policy](docs/decisions/ADR-0004-numeric-boundaries.md).
